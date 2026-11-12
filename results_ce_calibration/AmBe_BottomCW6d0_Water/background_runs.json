@@ -1,0 +1,38 @@
+{
+  "key": {
+    "ambe_runs": [
+      "080294"
+    ],
+    "selection": {
+      "allowed_sources": [
+        "",
+        "none"
+      ],
+      "allowed_tags": [
+        "",
+        "warm_spot",
+        "post_maintenance"
+      ],
+      "allowed_modes": [
+        "nVeto_self_trigger",
+        "background_linked"
+      ],
+      "min_livetime_h": 1.5
+    }
+  },
+  "background_runs": [
+    "080292"
+  ],
+  "pairing": [
+    {
+      "ambe_run": "080294",
+      "ambe_start": "2026-05-14T12:17:53.846",
+      "background_run": "080292",
+      "background_start": "2026-05-14T09:47:33.571",
+      "background_livetime_h": 2.3655144444,
+      "gap_h": 2.5056319444,
+      "background_mode": "nVeto_self_trigger",
+      "background_tags": ""
+    }
+  ]
+}

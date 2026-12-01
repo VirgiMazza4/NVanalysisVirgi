@@ -1,0 +1,38 @@
+{
+  "key": {
+    "ambe_runs": [
+      "090525"
+    ],
+    "selection": {
+      "allowed_sources": [
+        "",
+        "none"
+      ],
+      "allowed_tags": [
+        "",
+        "warm_spot",
+        "post_maintenance"
+      ],
+      "allowed_modes": [
+        "NV_self_trigger",
+        "background_linked"
+      ],
+      "min_livetime_h": 1.5
+    }
+  },
+  "background_runs": [
+    "087178"
+  ],
+  "pairing": [
+    {
+      "ambe_run": "090525",
+      "ambe_start": "2026-10-26T09:59:45.383",
+      "background_run": "087178",
+      "background_start": "2026-09-19T06:16:43.483",
+      "background_livetime_h": 3.0009566667,
+      "gap_h": 891.7171944444,
+      "background_mode": "background_linked",
+      "background_tags": ""
+    }
+  ]
+}

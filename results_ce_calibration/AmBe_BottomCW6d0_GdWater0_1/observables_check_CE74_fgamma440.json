@@ -1,0 +1,45 @@
+{
+  "ce": 0.74,
+  "fraction_with_gamma": 0.44,
+  "event_min_hits_nv": 4,
+  "area_windows": {
+    "Threshold region": [
+      5.0,
+      12.0
+    ],
+    "2.2 MeV peak": [
+      6.076109291462629,
+      27.678798503679822
+    ],
+    "4.4 MeV peak": [
+      40.044938246536006,
+      76.30769156181685
+    ]
+  },
+  "shape_chi2": {
+    "n_pmt | Threshold region": {
+      "chi2": 100.5703222818428,
+      "ndof": 15
+    },
+    "n_pmt | 2.2 MeV peak": {
+      "chi2": 381.98450167396317,
+      "ndof": 28
+    },
+    "n_pmt | 4.4 MeV peak": {
+      "chi2": 5291.24380400644,
+      "ndof": 61
+    },
+    "n_hits | Threshold region": {
+      "chi2": 51.04008773993669,
+      "ndof": 12
+    },
+    "n_hits | 2.2 MeV peak": {
+      "chi2": 514.2646058197151,
+      "ndof": 28
+    },
+    "n_hits | 4.4 MeV peak": {
+      "chi2": 15296.00636213088,
+      "ndof": 77
+    }
+  }
+}

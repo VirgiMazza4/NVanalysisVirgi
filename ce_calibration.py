@@ -21,6 +21,9 @@ Workflow (driven by the companion notebook CE_calibration.ipynb):
     4. Combine the with/without-gamma MC samples and fit the combined spectrum
        with the same model used for the data.
     5. Compare the fitted peak positions vs CE with the data and extract CE_best.
+
+Also contains the dataset registry (DATASETS), shared with SR2_capture_time_fits.ipynb
+(whose functions are in sr2_capture_time.py).
 """
 
 # ============================================================
@@ -2118,3 +2121,111 @@ def plot_observables_vs_area(data_2d, mc_2d, observables, area_edges, mc_label,
         ax.legend()
     fig.tight_layout()
     return fig
+
+
+# ============================================================
+# Helpers moved from the notebooks
+# ============================================================
+def save_json(obj, path):
+    """Write a JSON file (numpy scalars converted to Python floats)."""
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=2, default=float)
+
+
+def check_fraction(current, used):
+    """Stop if FRACTION_WITH_GAMMA (current) changed after the MC fits of section 4 (used): they would be stale."""
+    if current != used:
+        raise RuntimeError(f"FRACTION_WITH_GAMMA = {current}, but the MC fits of section 4 "
+                           f"used {used}: rerun section 4 first")
+
+
+def area_window(result, mu_name, n_sigma=1.0):
+    """Area window mu +/- n_sigma * sigma of a fitted peak (sigma^2 = s * mu + o)."""
+    mu = result.values[mu_name]
+    sigma = np.sqrt(result.values["s"] * mu + result.values["o"])
+    return (mu - n_sigma * sigma, mu + n_sigma * sigma)
+
+
+def closest_key(value, available):
+    """Key of 'available' closest to value (float keys read from json / npz)."""
+    return min(available, key=lambda c: abs(c - value))
+
+
+# ============================================================
+# Dataset registry (AmBe data / MC configurations)
+# ============================================================
+# Every entry describes one data/MC configuration (source position, medium, Gd concentration, ...).
+# To add a new configuration, copy an entry, change the fields and select it with DATASET_NAME
+# in the notebook.
+#   medium              : "water" (4-peak model) or "gd" (5-peak model); selects the fit model
+#   sim_without_gamma / sim_with_gamma : names of the two Geant4 productions (files <name>_<n>.root)
+#   primaries_per_file  : Geant4 primaries per .root file (eventid offset and normalisation)
+#   separate_ids        : True if eventid restarts from 0 in every .root file (Pietro/Virginia productions),
+#                         False for a single continuous id (Pavel productions)
+#   spectrum_without_gamma / spectrum_with_gamma, source_position_mm : neutron spectra (/xe/gun/energyspectrum)
+#                         and source position (/xe/gun/center) of the two Geant4 macros (check 2.2 only)
+#   comparison_tag      : suffix of the data arrays saved in spectra_comparison/ (x_<tag>.npy, ...)
+_SPECTRA = "/home/vmazza/simulations/mc/macros/spectra/neutron"
+_SIM_BASE = "/project2/lgrandi/vmazza/simulations/NeutronVeto"
+
+DATASETS = {
+    # AmBe at the bottom calibration position CW6d0, pure water
+    "AmBe_BottomCW6d0_Water": dict(label="AmBe BottomCW6d0m - Pure water (SR3)",
+                                   medium="water",
+                                   sim_base_dir=_SIM_BASE,
+                                   sim_without_gamma="Water_neutron_AmBe_CW6d0_without_coincidence",
+                                   sim_with_gamma="Water_neutron_AmBe_CW6d0_with_coincidence",
+                                   primaries_per_file=1_000,
+                                   separate_ids=True,
+                                   ambe_runs=["080294"],
+                                   background_runs="auto",  # background_runs=["080292"]
+                                   spectrum_without_gamma=f"{_SPECTRA}/AmBe_wo_gamma.dat",
+                                   spectrum_with_gamma=f"{_SPECTRA}/AmBe_gamma_coincidence.dat",
+                                   source_position_mm=(383.1, -1186.3, -822.2),
+                                   ),
+
+    # AmBe at the bottom calibration position CW6d8, pure water
+    "AmBe_BottomCW6d8_Water": dict(label="AmBe BottomCW6d8m - Pure water (SR3)",
+                                   medium="water",
+                                   sim_base_dir=_SIM_BASE,
+                                   sim_without_gamma="Water_neutron_AmBe_CW6d8_without_coincidence",
+                                   sim_with_gamma="Water_neutron_AmBe_CW6d8_with_coincidence",
+                                   primaries_per_file=1_000,
+                                   separate_ids=True,
+                                   ambe_runs=[],
+                                   background_runs="auto",  # background_runs=["080292"]
+                                   spectrum_without_gamma=f"{_SPECTRA}/AmBe_wo_gamma.dat",
+                                   spectrum_with_gamma=f"{_SPECTRA}/AmBe_gamma_coincidence.dat",
+                                   source_position_mm=(-253.4, -852.1, -1063.0),
+                                   ),
+
+    # AmBe at the bottom calibration position CW6d0, Gd 2500 ppm
+    "AmBe_BottomCW6d0_GdWater0_1": dict(label="AmBe BottomCW6d0m - Gd 2500 ppm (SR3)",
+                                        medium="gd",
+                                        sim_base_dir=_SIM_BASE,
+                                        sim_without_gamma="GdWater0_1_neutron_AmBe_CW6d0_without_coincidence",
+                                        sim_with_gamma="GdWater0_1_neutron_AmBe_CW6d0_with_coincidence",
+                                        primaries_per_file=1_000,
+                                        separate_ids=True,
+                                        ambe_runs=["090525"],
+                                        background_runs="auto",  # background_runs=["080292"]
+                                        spectrum_without_gamma=f"{_SPECTRA}/AmBe_wo_gamma.dat",
+                                        spectrum_with_gamma=f"{_SPECTRA}/AmBe_gamma_coincidence.dat",
+                                        source_position_mm=(383.1, -1186.3, -822.2),
+                                        ),
+
+    # AmBe at the bottom calibration position CW6d8, Gd 2500 ppm
+    "AmBe_BottomCW6d8_GdWater0_1": dict(label="AmBe BottomCW6d8m - Gd 2500 ppm (SR3)",
+                                        medium="gd",
+                                        sim_base_dir=_SIM_BASE,
+                                        sim_without_gamma="GdWater0_1_neutron_AmBe_CW6d8_without_coincidence",
+                                        sim_with_gamma="GdWater0_1_neutron_AmBe_CW6d8_with_coincidence",
+                                        primaries_per_file=1_000,
+                                        separate_ids=True,
+                                        ambe_runs=["087881"],
+                                        background_runs="auto",  # background_runs=["080292"]
+                                        spectrum_without_gamma=f"{_SPECTRA}/AmBe_wo_gamma.dat",
+                                        spectrum_with_gamma=f"{_SPECTRA}/AmBe_gamma_coincidence.dat",
+                                        source_position_mm=(-253.4, -852.1, -1063.0),
+                                        ),
+}

@@ -17,10 +17,10 @@ Workflow (driven by the companion notebook CE_calibration.ipynb):
     2. Cache the Geant4 output (with / without the 4.4 MeV gamma) as parquet files.
     3. Run the hitlet simulator on every Geant4 file for a list of CE values and
        group the surviving hits into nVETO-like events.
+    (3b. Optionally, determine the with-gamma fraction from the 2.2 / 4.4 MeV area ratio.)
     4. Combine the with/without-gamma MC samples and fit the combined spectrum
        with the same model used for the data.
     5. Compare the fitted peak positions vs CE with the data and extract CE_best.
-    (3b. Optionally, determine the with-gamma fraction from the 2.2 / 4.4 MeV area ratio.)
 """
 
 # ============================================================

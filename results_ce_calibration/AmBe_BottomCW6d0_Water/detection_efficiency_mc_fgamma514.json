@@ -1,0 +1,119 @@
+{
+  "CE70": {
+    "ce": 0.7,
+    "n_seen": 18299,
+    "count": 0.91495,
+    "count_err": 0.0019725173953605577,
+    "spectrum": 0.9019952061150114,
+    "spectrum_err": 0.008991171064925555,
+    "fit_valid": true
+  },
+  "CE72": {
+    "ce": 0.72,
+    "n_seen": 18353,
+    "count": 0.91765,
+    "count_err": 0.001943816831648497,
+    "spectrum": 0.9057993443433745,
+    "spectrum_err": 0.008920273413265385,
+    "fit_valid": true
+  },
+  "CE74": {
+    "ce": 0.74,
+    "n_seen": 18411,
+    "count": 0.92055,
+    "count_err": 0.0019122983226996777,
+    "spectrum": 0.9109552635750395,
+    "spectrum_err": 0.008916894515528536,
+    "fit_valid": true
+  },
+  "CE752": {
+    "ce": 0.752,
+    "n_seen": 18439,
+    "count": 0.92195,
+    "count_err": 0.0018968157198315282,
+    "spectrum": 0.9122458533665067,
+    "spectrum_err": 0.008923138532860413,
+    "fit_valid": true
+  },
+  "CE76": {
+    "ce": 0.76,
+    "n_seen": 18450,
+    "count": 0.9225,
+    "count_err": 0.0018906843998933297,
+    "spectrum": 0.914772828419214,
+    "spectrum_err": 0.008982327383914366,
+    "fit_valid": true
+  },
+  "CE764": {
+    "ce": 0.764,
+    "n_seen": 18462,
+    "count": 0.9231,
+    "count_err": 0.00188396377353706,
+    "spectrum": 0.9159622705458199,
+    "spectrum_err": 0.00891496814333929,
+    "fit_valid": true
+  },
+  "CE78": {
+    "ce": 0.78,
+    "n_seen": 18496,
+    "count": 0.9248,
+    "count_err": 0.0018647380513090845,
+    "spectrum": 0.9187033742213072,
+    "spectrum_err": 0.00897395739523574,
+    "fit_valid": true
+  },
+  "CE80": {
+    "ce": 0.8,
+    "n_seen": 18534,
+    "count": 0.9267,
+    "count_err": 0.001842920372669422,
+    "spectrum": 0.9194637446653252,
+    "spectrum_err": 0.008870696928366801,
+    "fit_valid": true
+  },
+  "CE82": {
+    "ce": 0.82,
+    "n_seen": 18563,
+    "count": 0.92815,
+    "count_err": 0.0018260281692788856,
+    "spectrum": 0.9217326117962966,
+    "spectrum_err": 0.008903222865549286,
+    "fit_valid": true
+  },
+  "CE84": {
+    "ce": 0.84,
+    "n_seen": 18600,
+    "count": 0.93,
+    "count_err": 0.001804161855266871,
+    "spectrum": 0.9277060759621181,
+    "spectrum_err": 0.009101803920746167,
+    "fit_valid": true
+  },
+  "CE86": {
+    "ce": 0.86,
+    "n_seen": 18631,
+    "count": 0.93155,
+    "count_err": 0.0017855615013210831,
+    "spectrum": 0.9333067430885725,
+    "spectrum_err": 0.009284398162707486,
+    "fit_valid": true
+  },
+  "CE88": {
+    "ce": 0.88,
+    "n_seen": 18650,
+    "count": 0.9325,
+    "count_err": 0.0017740314258772307,
+    "spectrum": 0.939819727130331,
+    "spectrum_err": 0.009443327513437672,
+    "fit_valid": true
+  },
+  "CE90": {
+    "ce": 0.9,
+    "n_seen": 18671,
+    "count": 0.93355,
+    "count_err": 0.0017611700301220208,
+    "spectrum": 0.9484442939842608,
+    "spectrum_err": 0.01040455697228687,
+    "fit_valid": true
+  }
+}

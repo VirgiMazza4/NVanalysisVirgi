@@ -94,7 +94,7 @@ def sim_dirs(sim_name, sim_base_dir=SIM_BASE_DIR):
                 processed_epix=main_dir / "processed_epix",    # EPIX csv output
                 processed_g4=main_dir / "processed_geant4",    # processed events, g4id sets
                 chunks=main_dir / "chunks",                    # parquet cache of the .root files
-                flag41_100=main_dir / "chunks" / "flag41_100",  # cache of the Save_flag 41/100 events
+                flag41_100=main_dir / "chunks" / "flag41_100", # cache of the Save_flag 41/100 events
                 hit_sim_outputs=main_dir / "hit_sim_outputs",  # area / weight arrays
                 tag_eff=main_dir / "tag_eff",                  # tagging-efficiency curves
                 )
